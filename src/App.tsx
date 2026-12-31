@@ -35,13 +35,13 @@ const EXIT = [
 ];
 
 const SCENES = [
-  { id: "hook", title: "钩子", duration: 6.4, C: HookScene },
-  { id: "preset", title: "居中预设", duration: 7.2, C: PresetScene },
-  { id: "canvas", title: "滚动列画布", duration: 7.8, C: CanvasScene },
-  { id: "width", title: "列宽与整屏宽", duration: 6.0, C: WidthScene },
-  { id: "tabs", title: "标签组与整列移动", duration: 9.4, C: TabsScene },
-  { id: "switcher", title: "窗口切换器", duration: 6.2, C: SwitcherScene },
-  { id: "outro", title: "收尾", duration: 8.0, C: OutroScene },
+  { id: "hook", title: "钩子", duration: 5.0, C: HookScene },
+  { id: "preset", title: "居中预设", duration: 5.2, C: PresetScene },
+  { id: "canvas", title: "滚动列画布", duration: 5.8, C: CanvasScene },
+  { id: "width", title: "列宽与整屏宽", duration: 4.8, C: WidthScene },
+  { id: "tabs", title: "标签组与整列移动", duration: 6.0, C: TabsScene },
+  { id: "switcher", title: "窗口切换器", duration: 4.6, C: SwitcherScene },
+  { id: "outro", title: "收尾", duration: 6.8, C: OutroScene },
 ];
 
 const params = new URLSearchParams(window.location.search);

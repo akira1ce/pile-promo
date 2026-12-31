@@ -37,19 +37,24 @@ const GLYPH: Record<string, string> = {
   desk: "M1.4 2.4h13.2v8.6H1.4V2.4Zm1.1 1.1v6.4h11V3.5h-11ZM4.4 12.8h7.2v1.1H4.4v-1.1Z",
   doc: "M4 1.4h5.2l3 3V14.6H4V1.4Zm1.1 1.1v11h6V5.1H8.5V2.5H5.1Z",
   down: "M7.45 1.8h1.1v6.3l2.1-2.1.78.78L7.95 10.6 4.47 6.78l.78-.78 2.1 2.1V1.8ZM2.6 12.6h10.8v1.1H2.6v-1.1Z",
+  cloud: "M5 12.5h6.6a2.5 2.5 0 0 0 .5-4.95A3.6 3.6 0 0 0 5.1 7.2 2.65 2.65 0 0 0 5 12.5Z",
   home: "M8 1.8 1.6 7.4l.74.84L8 3.3l5.66 4.94.74-.84L8 1.8ZM3.4 7.6v6.6h3.1V9.8h3v4.4h3.1V7.6H3.4Z",
   search: "M7 2a5 5 0 1 0 2.9 9.1l3 3 .85-.85-3-3A5 5 0 0 0 7 2Zm0 1.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6Z",
-  play: "M5 3.4v9.2L13 8 5 3.4Z",
-  prev: "M3.2 3.4h1.4v9.2H3.2V3.4Zm2.6 4.6L12.8 3.4v9.2L5.8 8Z",
-  next: "M11.4 3.4h1.4v9.2h-1.4V3.4ZM10.2 3.4v9.2L3.2 8l7-4.6Z",
+  play: "M5.2 3.6v8.8L12.6 8 5.2 3.6Z",
+  prev: "M3.4 3.6h1.3v8.8H3.4V3.6Zm2.4 4.4L12.6 3.6v8.8L5.8 8Z",
+  next: "M11.3 3.6h1.3v8.8h-1.3V3.6ZM10 3.6v8.8L3.4 8 10 3.6Z",
   lock: "M8 1.5a3 3 0 0 0-3 3V6H4.2v8h7.6V6H11V4.5a3 3 0 0 0-3-3Zm-1.8 3a1.8 1.8 0 0 1 3.6 0V6H6.2V4.5Z",
   share: "M11.2 8.2H13V14H3V8.2h1.8V9.4H4.2v3.4h7.6V9.4h-.6V8.2ZM8.6 1.6l3 3-.86.86L8.6 3.32V9H7.4V3.32L5.26 5.46 4.4 4.6l3-3h1.2Z",
   plus: "M7.4 2.6h1.2v4.8h4.8v1.2H8.6v4.8H7.4V8.6H2.6V7.4h4.8V2.6Z",
   grid: "M2.4 2.4h3.2v3.2H2.4V2.4Zm8 0h3.2v3.2h-3.2V2.4ZM2.4 10.4h3.2v3.2H2.4v-3.2Zm8 0h3.2v3.2h-3.2v-3.2Z",
   list: "M2.4 3h11.2v1.2H2.4V3Zm0 3.9h11.2v1.2H2.4V6.9Zm0 3.9h11.2v1.2H2.4v-1.2Z",
+  cols: "M2.2 2.4h11.6v11.2H2.2V2.4Zm1.2 1.2v8.8h2.8V3.6H3.4Zm4 0v8.8h2.8V3.6H7.4Zm4 0v8.8h1.2V3.6h-1.2Z",
   back: "M10.6 2.8 5.4 8l5.2 5.2-1 1L3.4 8l6.2-6.2 1 1Z",
   fwd: "M5.4 2.8 10.6 8l-5.2 5.2-1-1L9.6 8 4.4 3.8l1-1Z",
   sidebar: "M2 2.4h12v11.2H2V2.4Zm1.2 1.2v8.8h3.2V3.6H3.2Zm4.4 0v8.8h5.2V3.6H7.6Z",
+  albums: "M2 4.6h8.4v8.4H2V4.6Zm1.1 1.1v6.2h6.2V5.7H3.1ZM12 3h1.3v9.5H4.6v-1.3H12V3Z",
+  music: "M12.6 2v8.3a2 2 0 1 1-1.1-1.8V3.7L6.1 5v6.2a2 2 0 1 1-1.1-1.8V4L12.6 2Z",
+  volume: "M2.5 6h2.4L8 3.6v8.8L4.9 10H2.5V6Zm7.2 1a2.5 2.5 0 0 1 0 2l.9.45a3.6 3.6 0 0 0 0-2.9l-.9.45Z",
 };
 
 function Glyph({ d, className = "" }: { d: string; className?: string }) {
@@ -72,9 +77,9 @@ const FINDER_TAGS = [
   { label: "个人", color: "#ff9f0a" },
   { label: "灵感", color: "#0a84ff" },
 ];
-const FINDER_ITEMS: Array<{ name: string; folder?: boolean; color?: string }> = [
+const FINDER_ITEMS: Array<{ name: string; folder?: boolean; color?: string; selected?: boolean }> = [
   { name: "项目资料", folder: true },
-  { name: "设计稿", folder: true },
+  { name: "设计稿", folder: true, selected: true },
   { name: "旅行照片", folder: true },
   { name: "素材库", folder: true },
   { name: "提案.pdf", color: "#ff453a" },
@@ -98,6 +103,11 @@ function FinderBody() {
             {s.label}
           </span>
         ))}
+        <b>位置</b>
+        <span>
+          <Glyph d={GLYPH.cloud} />
+          iCloud 云盘
+        </span>
         <b>标签</b>
         {FINDER_TAGS.map((t) => (
           <span key={t.label}>
@@ -112,17 +122,23 @@ function FinderBody() {
           <Glyph d={GLYPH.fwd} className="dim" />
           <strong>文稿</strong>
           <span className="f-bar-spacer" />
-          <Glyph d={GLYPH.grid} />
-          <Glyph d={GLYPH.list} className="dim" />
-          <span className="f-search">搜索</span>
+          <span className="f-seg">
+            <Glyph d={GLYPH.grid} className="on" />
+            <Glyph d={GLYPH.list} />
+            <Glyph d={GLYPH.cols} />
+          </span>
+          <span className="f-search">
+            <Glyph d={GLYPH.search} />
+            搜索
+          </span>
         </div>
         <div className="f-grid">
           {FINDER_ITEMS.map((it) => (
-            <div className="f-item" key={it.name}>
+            <div className={`f-item${it.selected ? " is-selected" : ""}`} key={it.name}>
               {it.folder ? (
                 <svg className="f-icon" viewBox="0 0 48 40" aria-hidden="true">
-                  <path d="M3 7a4 4 0 0 1 4-4h11.2l3.8 3.8H41a4 4 0 0 1 4 4V33a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7Z" fill="#5aa9f2" />
-                  <path d="M3 11.5A4 4 0 0 1 7 7.5h34a4 4 0 0 1 4 4V33a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V11.5Z" fill="#8cc6fb" />
+                  <path d="M3 7a4 4 0 0 1 4-4h11.2l3.8 3.8H41a4 4 0 0 1 4 4V33a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7Z" fill="#58a6f0" />
+                  <path d="M3 11.5A4 4 0 0 1 7 7.5h34a4 4 0 0 1 4 4V33a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V11.5Z" fill="#8fc9fb" />
                 </svg>
               ) : (
                 <svg className="f-icon f-doc" viewBox="0 0 40 48" aria-hidden="true">
@@ -146,17 +162,35 @@ const MUSIC_SIDE = [
   { label: "现在就听", glyph: "home", active: true },
   { label: "浏览", glyph: "grid" },
   { label: "广播", glyph: "play" },
-  { label: "搜索", glyph: "search" },
 ];
-const MUSIC_PLAYLISTS = ["深夜写歌", "通勤路上", "专注时刻", "跑步节拍", "周末慢摇"];
-const ALBUMS = [
-  { title: "海岸线", artist: "林间乐队", bg: "radial-gradient(circle at 72% 28%, #ffe08a 0 13%, transparent 14%), linear-gradient(155deg, #0d3b66 0%, #3fa7d6 52%, #f6c28b 100%)" },
-  { title: "午夜电台", artist: "陈屿", bg: "radial-gradient(circle at 30% 70%, #ff6b81 0 16%, transparent 17%), linear-gradient(140deg, #1b1b3a, #4b2d7f 60%, #ff9a8b)" },
-  { title: "晴天以前", artist: "白昼计划", bg: "radial-gradient(circle at 50% 38%, #fff2b2 0 18%, transparent 19%), linear-gradient(180deg, #63b3ed, #c3f0ff 55%, #f7f2d8)" },
-  { title: "低空飞行", artist: "云层", bg: "linear-gradient(200deg, #0f2027, #2c5364 55%, #7dd3fc)" },
-  { title: "月色", artist: "苏禾", bg: "radial-gradient(circle at 68% 30%, #f8fafc 0 12%, transparent 13%), linear-gradient(170deg, #141e30, #243b55)" },
-  { title: "慢船", artist: "橘子海", bg: "radial-gradient(circle at 28% 30%, #ffb347 0 15%, transparent 16%), linear-gradient(160deg, #8e3b46, #d76d77 50%, #ffaf7b)" },
+const MUSIC_LIBRARY = [
+  { label: "最近添加", glyph: "clock" },
+  { label: "专辑", glyph: "albums" },
+  { label: "歌曲", glyph: "music" },
 ];
+const MUSIC_PLAYLISTS = ["深夜写歌", "通勤路上", "专注时刻", "周末慢摇"];
+const ALBUMS: Array<{ title: string; artist: string; photo?: string; ink?: string }> = [
+  { title: "海岸线", artist: "林间乐队", photo: "50% 76%", ink: "#ffffff" },
+  { title: "午夜电台", artist: "陈屿", ink: "#ffd9b8" },
+  { title: "晴天以前", artist: "白昼计划", photo: "50% 12%", ink: "#2a2a26" },
+  { title: "低空飞行", artist: "云层", photo: "50% 48%", ink: "#ffffff" },
+  { title: "月色", artist: "苏禾", ink: "#ebe6d8" },
+  { title: "慢船", artist: "橘子海", ink: "#f6e7d3" },
+];
+
+function AlbumArt({ i, compact = false }: { i: number; compact?: boolean }) {
+  const a = ALBUMS[i];
+  return (
+    <div className={`m-art m-art--${i}`}>
+      {a.photo && <img src={asset("wall.jpg")} alt="" style={{ objectPosition: a.photo }} />}
+      {!compact && (
+        <span className="m-art-title" style={{ color: a.ink }}>
+          {a.title}
+        </span>
+      )}
+    </div>
+  );
+}
 
 function MusicBody() {
   return (
@@ -166,6 +200,13 @@ function MusicBody() {
           <b>Apple Music</b>
           {MUSIC_SIDE.map((s) => (
             <span key={s.label} className={s.active ? "on" : undefined}>
+              <Glyph d={GLYPH[s.glyph]} />
+              {s.label}
+            </span>
+          ))}
+          <b>资料库</b>
+          {MUSIC_LIBRARY.map((s) => (
+            <span key={s.label}>
               <Glyph d={GLYPH[s.glyph]} />
               {s.label}
             </span>
@@ -184,20 +225,20 @@ function MusicBody() {
             <span>最近播放</span>
           </div>
           <div className="m-grid">
-            {ALBUMS.map((a) => (
+            {ALBUMS.map((a, i) => (
               <div className="m-album" key={a.title}>
-                <i style={{ background: a.bg }} />
+                <AlbumArt i={i} />
                 <strong>{a.title}</strong>
                 <span>{a.artist}</span>
               </div>
             ))}
           </div>
           <div className="m-recent">
-            <b>最近播放</b>
-            {ALBUMS.slice(0, 4).map((a) => (
+            <b>最近添加</b>
+            {ALBUMS.slice(0, 4).map((a, i) => (
               <span key={a.title}>
-                <i style={{ background: a.bg }} />
-                {a.title}
+                <AlbumArt i={i} compact />
+                <strong>{a.title}</strong>
                 <em>{a.artist}</em>
               </span>
             ))}
@@ -205,28 +246,35 @@ function MusicBody() {
         </div>
       </div>
       <div className="m-player">
-        <i style={{ background: ALBUMS[0].bg }} />
+        <AlbumArt i={0} compact />
         <div className="m-now">
           <strong>海岸线</strong>
-          <span>林间乐队 — 潮汐</span>
-          <div className="m-prog"><i /></div>
+          <span>林间乐队</span>
         </div>
         <div className="m-ctl">
-          <Glyph d={GLYPH.prev} />
-          <span className="play"><Glyph d={GLYPH.play} /></span>
-          <Glyph d={GLYPH.next} />
+          <div className="m-ctl-btns">
+            <Glyph d={GLYPH.prev} />
+            <span className="play">
+              <Glyph d={GLYPH.play} />
+            </span>
+            <Glyph d={GLYPH.next} />
+          </div>
+          <div className="m-progress">
+            <span>2:14</span>
+            <div className="m-prog"><i /></div>
+            <span>-3:48</span>
+          </div>
         </div>
-        <div className="m-vol"><i /></div>
+        <div className="m-vol">
+          <Glyph d={GLYPH.volume} />
+          <div className="m-volbar"><i /></div>
+        </div>
       </div>
     </div>
   );
 }
 
-const ARTICLES = [
-  { title: "湖畔露营指南", bg: "linear-gradient(150deg, #2f855a, #9ae6b4)" },
-  { title: "秋日徒步路线", bg: "linear-gradient(150deg, #c05621, #fbd38d)" },
-  { title: "轻装出行清单", bg: "linear-gradient(150deg, #2b6cb0, #90cdf4)" },
-];
+const ARTICLES = ["湖边的三种写法", "一壶茶的工夫", "路线与营地清单"];
 
 function SafariBody() {
   return (
@@ -237,34 +285,39 @@ function SafariBody() {
         <Glyph d={GLYPH.fwd} className="dim" />
         <span className="s-pill">
           <Glyph d={GLYPH.lock} />
-          pile.app
+          shanye.cn/essay/autumn-lake
         </span>
         <Glyph d={GLYPH.share} className="dim" />
         <Glyph d={GLYPH.plus} className="dim" />
       </div>
       <div className="s-page">
-        <div className="s-hero">
-          <img src={asset("wall.jpg")} alt="" />
-          <div className="s-hero-shade" />
-          <div className="s-nav">
-            <b>湖畔志</b>
-            <span>旅行</span>
-            <span>摄影</span>
-            <span>路线</span>
-          </div>
-          <div className="s-hero-copy">
-            <h3>去湖边，待一会儿</h3>
-            <p>秋日的山野与湖面，附三条周末路线。</p>
-            <em>查看路线</em>
-          </div>
+        <div className="s-masthead">
+          <b>山野志</b>
+          <span>专栏</span>
+          <span>摄影</span>
+          <span>路线</span>
+          <span>订阅</span>
         </div>
-        <div className="s-cards">
-          {ARTICLES.map((a) => (
-            <div className="s-card" key={a.title}>
-              <i className="s-thumb" style={{ background: a.bg }} />
-              <strong>{a.title}</strong>
-              <span>湖畔志 · 3 分钟阅读</span>
-            </div>
+        <article className="s-article">
+          <div className="s-copy">
+            <span className="s-kicker">秋日特辑 · 第 12 期</span>
+            <h3>去湖边，<br />待一会儿</h3>
+            <p className="s-meta">文 / 林晚　摄影 / 周野　2024 年 10 月 12 日</p>
+            <p>十月中旬，山里的叶子还没落尽。清晨六点，湖面起了一层薄雾，远处的雪线一点一点亮起来。我们在岸边支起炉子，烧水，等一壶茶慢慢开了，才觉得这一趟值得。</p>
+            <p>这条路线从镇上出发大约四十分钟车程，最后一段土路不太好走，但底盘不低的车都能上去。湖边的营地不多，最好提前一周预约。</p>
+            <em className="s-more">继续阅读 →</em>
+          </div>
+          <figure className="s-figure">
+            <img src={asset("wall.jpg")} alt="" />
+            <figcaption>十月的清晨，湖面还没有完全醒来。　摄影 / 周野</figcaption>
+          </figure>
+        </article>
+        <div className="s-more-row">
+          {ARTICLES.map((t) => (
+            <span key={t}>
+              {t}
+              <i>→</i>
+            </span>
           ))}
         </div>
       </div>
