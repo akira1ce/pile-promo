@@ -192,6 +192,16 @@ function MusicBody() {
               </div>
             ))}
           </div>
+          <div className="m-recent">
+            <b>最近播放</b>
+            {ALBUMS.slice(0, 4).map((a) => (
+              <span key={a.title}>
+                <i style={{ background: a.bg }} />
+                {a.title}
+                <em>{a.artist}</em>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <div className="m-player">
