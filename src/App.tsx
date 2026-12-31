@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Background } from "./components/Chrome";
-import { SpeedContext, SfxContext } from "./lib/flow";
+import { EASE_OUT, SpeedContext, SfxContext } from "./lib/flow";
 import { createSfx, type SfxName } from "./lib/sfx";
 import { HookScene } from "./scenes/HookScene";
 import { PresetScene } from "./scenes/PresetScene";
@@ -13,6 +13,26 @@ import { OutroScene } from "./scenes/OutroScene";
 
 const W = 1600;
 const H = 900;
+
+// 每个章节自己的进场/退场：钩子穿进预设，画布→列宽→标签组近乎无缝，切换器压暗后戏剧化转入收尾。
+const ENTER = [
+  { initial: { opacity: 0, scale: 1.04 }, animate: { opacity: 1, scale: 1, transition: { duration: 0.45, ease: EASE_OUT } } },
+  { initial: { opacity: 0, scale: 0.9 }, animate: { opacity: 1, scale: 1, transition: { duration: 0.45, ease: EASE_OUT } } },
+  { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.2 } } },
+  { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.12, ease: "linear" as const } } },
+  { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.12, ease: "linear" as const } } },
+  { initial: { opacity: 0, scale: 1.02 }, animate: { opacity: 1, scale: 1, transition: { duration: 0.28, ease: EASE_OUT } } },
+  { initial: { opacity: 0, scale: 1.06, filter: "blur(10px)" }, animate: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.55, ease: EASE_OUT } } },
+];
+const EXIT = [
+  { opacity: 0, scale: 1.5, filter: "blur(6px)", transition: { duration: 0.34, ease: [0.5, 0, 0.75, 0] as const } },
+  { opacity: 0, scale: 0.94, transition: { duration: 0.22, ease: "easeIn" as const } },
+  { opacity: 0, transition: { duration: 0.1, ease: "linear" as const } },
+  { opacity: 0, transition: { duration: 0.1, ease: "linear" as const } },
+  { opacity: 0, scale: 0.97, filter: "blur(6px)", transition: { duration: 0.28, ease: "easeIn" as const } },
+  { opacity: 0, scale: 0.9, filter: "blur(12px)", transition: { duration: 0.32, ease: "easeIn" as const } },
+  { opacity: 0, transition: { duration: 0.2 } },
+];
 
 const SCENES = [
   { id: "hook", title: "钩子", duration: 6.4, C: HookScene },
@@ -142,9 +162,9 @@ export default function App() {
                   <motion.div
                     key={`${index}-${runId}`}
                     className="scene-wrap"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1, transition: { duration: 0.18 } }}
-                    exit={{ opacity: 0, scale: 1.035, filter: "blur(8px)", transition: { duration: 0.24, ease: "easeIn" } }}
+                    initial={ENTER[index].initial}
+                    animate={ENTER[index].animate}
+                    exit={EXIT[index]}
                   >
                     <Scene />
                   </motion.div>

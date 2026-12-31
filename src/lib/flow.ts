@@ -15,6 +15,7 @@ const SPRINGS = {
   bouncy: { stiffness: 330, damping: 16, mass: 0.9 },
   soft: { stiffness: 170, damping: 22, mass: 1 },
   glide: { stiffness: 110, damping: 20, mass: 1 },
+  big: { stiffness: 270, damping: 12, mass: 1.05 },
 } as const;
 
 export type SpringKind = keyof typeof SPRINGS;

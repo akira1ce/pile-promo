@@ -1,12 +1,13 @@
-import { useContext, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useContext, useEffect, useState } from "react";
+import { AnimatePresence, motion, useAnimationControls } from "motion/react";
 import { ChapterHeader, Desktop, Hud, WindowCard } from "../components/Chrome";
 import { SfxContext, useFlow, useTimers } from "../lib/flow";
 import { APP_ICONS, WIN_TITLES, asset, layoutColumns, type AppKind, type CanvasColumn } from "../lib/layout";
 
+// Continues from the tabs scene's end state: files 1/2, notes 2/3 (active), browse 1/2.
 const COLUMNS: CanvasColumn[] = [
-  { id: "files", keys: ["files"], activeKey: "files", widthRatio: 1 / 3 },
-  { id: "notes", keys: ["notes"], activeKey: "notes", widthRatio: 0.5 },
+  { id: "files", keys: ["files"], activeKey: "files", widthRatio: 0.5 },
+  { id: "notes", keys: ["notes"], activeKey: "notes", widthRatio: 2 / 3 },
   { id: "browse", keys: ["browse"], activeKey: "browse", widthRatio: 0.5 },
 ];
 const KINDS: AppKind[] = ["files", "notes", "browse"];
@@ -17,7 +18,7 @@ const HUD: Array<{ keys: string[]; label: string }> = [
   { keys: ["⌥", "Tab"], label: "选择窗口 · 音乐" },
   { keys: ["Tab"], label: "选择窗口 · 浏览" },
   { keys: ["Tab"], label: "选择窗口 · 文件" },
-  { keys: ["←"], label: "选择窗口 · 浏览" },
+  { keys: ["Tab"], label: "选择窗口 · 浏览" },
   { keys: ["↩"], label: "浏览 · 已聚焦" },
 ];
 
@@ -25,31 +26,49 @@ export function SwitcherScene() {
   const { sp, tw, speed } = useFlow();
   const sfx = useContext(SfxContext);
   const [step, setStep] = useState(0);
+  const cam = useAnimationControls();
 
   useTimers(speed, [
     [0.1, () => sfx("whoosh")],
-    [0.7, () => {
+    [0.6, () => {
       setStep(1);
       sfx("pop");
     }],
-    [1.7, () => {
+    [1.5, () => {
       setStep(2);
       sfx("key");
     }],
-    [2.6, () => {
+    [1.95, () => {
       setStep(3);
       sfx("key");
     }],
-    [3.5, () => {
+    [2.35, () => {
       setStep(4);
       sfx("key");
     }],
-    [4.3, () => {
+    [2.7, () => sfx("rise")],
+    [3.05, () => {
       setStep(5);
       sfx("key");
-      sfx("pop");
+      sfx("slam");
     }],
   ]);
+
+  useEffect(() => {
+    if (step === 0) return;
+    if (step === 5) {
+      void cam.start({
+        scale: [1, 1.012, 1],
+        x: [0, -8, 6, -3, 0],
+        y: [0, 4, -2, 0, 0],
+        transition: { duration: 0.4 / speed, ease: "easeOut" },
+      });
+      return;
+    }
+    if (step === 1) {
+      void cam.start({ scale: [1, 1.004, 1], transition: { duration: 0.24 / speed, ease: "easeOut" } });
+    }
+  }, [step, cam, speed]);
 
   const open = step >= 1 && step <= 4;
   const activeKey: AppKind = step >= 5 ? "browse" : "notes";
@@ -64,39 +83,40 @@ export function SwitcherScene() {
         className="cam"
         initial={false}
         animate={{
-          scale: open ? 0.985 : 1,
           filter: open ? "blur(3px) brightness(0.62) saturate(0.75)" : "blur(0px) brightness(1) saturate(1)",
         }}
-        transition={tw(0.35)}
+        transition={tw(0.32)}
       >
-        <Desktop>
-          {KINDS.map((kind) => {
-            const frame = layout.frames[kind];
-            const isActive = kind === activeKey;
-            return (
-              <motion.div
-                key={kind}
-                className="win-holder"
-                style={{ zIndex: layout.z[kind] ?? 10 }}
-                initial={false}
-                animate={{
-                  x: frame.x,
-                  y: frame.y,
-                  width: frame.w,
-                  height: frame.h,
-                  scale: isActive ? 1.018 : 1,
-                  opacity: isActive ? 1 : 0.84,
-                }}
-                transition={{ default: sp("glide"), opacity: tw(0.3) }}
-              >
-                <WindowCard kind={kind} focused={isActive} />
-              </motion.div>
-            );
-          })}
-        </Desktop>
+        <motion.div className="cam-punch" animate={cam}>
+          <Desktop>
+            {KINDS.map((kind) => {
+              const frame = layout.frames[kind];
+              const isActive = kind === activeKey;
+              return (
+                <motion.div
+                  key={kind}
+                  className="win-holder"
+                  style={{ zIndex: layout.z[kind] ?? 10 }}
+                  initial={false}
+                  animate={{
+                    x: frame.x,
+                    y: frame.y,
+                    width: frame.w,
+                    height: frame.h,
+                    scale: isActive ? 1.018 : 1,
+                    opacity: isActive ? 1 : 0.84,
+                  }}
+                  transition={{ default: sp("soft"), opacity: tw(0.3) }}
+                >
+                  <WindowCard kind={kind} focused={isActive} />
+                </motion.div>
+              );
+            })}
+          </Desktop>
+        </motion.div>
       </motion.div>
 
-      <motion.div className="dim" initial={false} animate={{ opacity: open ? 1 : 0 }} transition={tw(0.32)} />
+      <motion.div className="dim" initial={false} animate={{ opacity: open ? 1 : 0 }} transition={tw(0.3)} />
 
       <div className="switcher-anchor">
         <AnimatePresence>

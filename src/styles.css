@@ -210,6 +210,21 @@ body {
   will-change: transform;
 }
 
+.cam-punch {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 92;
+  background: radial-gradient(circle at 50% 56%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 30%, rgba(255, 255, 255, 0) 62%);
+  pointer-events: none;
+}
+
 /* ---------- Desktop chrome ---------- */
 
 .desktop {
@@ -722,6 +737,23 @@ body {
 }
 
 /* ---------- Hook ---------- */
+
+.hook-chaos {
+  position: absolute;
+  inset: 0;
+  animation: hook-jit 0.3s linear infinite;
+}
+
+.hook-chaos.is-settled {
+  animation: none;
+}
+
+@keyframes hook-jit {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -2px); }
+  50% { transform: translate(-2px, 3px); }
+  75% { transform: translate(2px, 2px); }
+}
 
 .hook-cam,
 .hook-shake {

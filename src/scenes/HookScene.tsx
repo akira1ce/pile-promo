@@ -26,20 +26,25 @@ export function HookScene() {
   const { sp, tw, speed } = useFlow();
   const sfx = useContext(SfxContext);
   const [snapped, setSnapped] = useState(false);
+  const [pressing, setPressing] = useState(false);
   const [keycap, setKeycap] = useState(false);
 
   useTimers(speed, [
     [0.05, () => sfx("slam")],
-    [2.0, () => {
+    [1.85, () => {
       setKeycap(true);
       sfx("pop");
     }],
-    [2.95, () => {
-      setSnapped(true);
+    [2.3, () => sfx("rise")],
+    [2.72, () => {
+      setPressing(true);
       sfx("key");
+    }],
+    [2.86, () => {
+      setSnapped(true);
       sfx("slam");
     }],
-    [3.45, () => setKeycap(false)],
+    [3.35, () => setKeycap(false)],
   ]);
 
   return (
@@ -47,14 +52,15 @@ export function HookScene() {
       <motion.div
         className="hook-cam"
         initial={{ scale: 1 }}
-        animate={{ scale: 1.04 }}
-        transition={{ duration: 5.2 / speed, ease: "linear" }}
+        animate={{ scale: 1.045 }}
+        transition={{ duration: 5.4 / speed, ease: "easeOut" }}
       >
         <motion.div
           className="hook-shake"
-          animate={snapped ? { x: [0, -13, 10, -6, 4, 0], y: [0, 6, -4, 3, -1, 0] } : { x: 0, y: 0 }}
-          transition={{ duration: 0.46, ease: "easeOut" }}
+          animate={snapped ? { x: [0, -14, 11, -7, 4, 0], y: [0, 7, -5, 3, -1, 0] } : { x: 0, y: 0 }}
+          transition={{ duration: 0.44, ease: "easeOut" }}
         >
+          <div className={snapped ? "hook-chaos is-settled" : "hook-chaos"}>
           {CHAOS.map((w, i) => {
             const target = snapped
               ? { x: SNAP.x, y: SNAP.y, w: SNAP.w, h: SNAP.h, rot: 0 }
@@ -66,12 +72,13 @@ export function HookScene() {
                 style={{ zIndex: snapped ? (w.kind === "notes" ? 40 : 10 + i) : w.z }}
                 initial={{ opacity: 0, x: w.from.x, y: w.from.y, rotate: w.from.rot, width: w.w, height: w.h }}
                 animate={{ opacity: 1, x: target.x, y: target.y, rotate: target.rot, width: target.w, height: target.h }}
-                transition={snapped ? sp("bouncy", i * 0.045) : sp("bouncy", 0.12 + i * 0.09)}
+                transition={snapped ? sp("bouncy", i * 0.04) : sp("bouncy", 0.12 + i * 0.09)}
               >
                 <WindowCard kind={w.kind} focused={w.kind === "notes"} />
               </motion.div>
             );
           })}
+          </div>
         </motion.div>
       </motion.div>
 
@@ -83,19 +90,19 @@ export function HookScene() {
               className="hook-title"
               initial={{ opacity: 0, scale: 1.65, rotate: -4, filter: "blur(18px)" }}
               animate={{ opacity: 1, scale: 1, rotate: -2, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -56, scale: 1.1, filter: "blur(12px)", transition: tw(0.2) }}
+              exit={{ opacity: 0, y: -56, scale: 1.1, filter: "blur(12px)", transition: tw(0.18) }}
               transition={{ ...sp("snap", 0.5), opacity: tw(0.28, 0.5), filter: tw(0.3, 0.5) }}
             >
               窗口又乱了？
             </motion.h1>
           ) : (
             <div key="t2" className="hook-title2">
-              <Chars text="把窗口摆整齐" className="hook-title" delay={0.1} stagger={0.055} />
+              <Chars text="把窗口摆整齐" className="hook-title" delay={0.08} stagger={0.055} />
               <motion.p
                 className="hook-sub"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={tw(0.5, 0.55)}
+                transition={tw(0.5, 0.5)}
               >
                 pile · 只在菜单栏里的窗口管家
               </motion.p>
@@ -112,10 +119,10 @@ export function HookScene() {
               className="bigkey"
               initial={{ opacity: 0, y: -780, rotate: -14 }}
               animate={{ opacity: 1, y: 0, rotate: -4 }}
-              exit={{ opacity: 0, y: -160, scale: 0.7, rotate: 6, transition: tw(0.28) }}
+              exit={{ opacity: 0, y: -160, scale: 0.7, rotate: 6, transition: tw(0.26) }}
               transition={sp("bouncy")}
             >
-              <Keycap label="⌥" size={190} pressed={snapped} />
+              <Keycap label="⌥" size={190} pressed={pressing} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -130,6 +137,13 @@ export function HookScene() {
             />
           ))}
       </div>
+
+      <motion.div
+        className="flash"
+        initial={{ opacity: 0 }}
+        animate={snapped ? { opacity: [0, 0.9, 0] } : { opacity: 0 }}
+        transition={{ duration: 0.4, times: [0, 0.16, 1], ease: "easeOut" }}
+      />
 
       <Hud show={snapped} keys={["⌥", "1"]} label="居中到预设 1" stamp="hook" />
     </div>

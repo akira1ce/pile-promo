@@ -36,7 +36,11 @@ export function OutroScene() {
         </motion.div>
       ))}
 
-      <div className="outro-stack">
+      <motion.div
+        className="outro-stack"
+        animate={{ scale: [1, 1.012, 1] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 2.4 }}
+      >
         <div className="outro-icon-wrap">
           <motion.span
             className="outro-ring"
@@ -97,7 +101,7 @@ export function OutroScene() {
         >
           免费开源 · macOS 26+ · 一颗 ⌥ 键
         </motion.p>
-      </div>
+      </motion.div>
 
       <div className="deco-key deco-key--alt">
         <motion.span
